@@ -1,0 +1,16 @@
+{
+  "name": "rb-shopping-centre",
+  "version": "1.0.0",
+  "description": "MySQL-powered storefront backend for R B Shopping Centre",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.3.3"
+  }
+}

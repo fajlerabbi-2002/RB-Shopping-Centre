@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>R B Shopping Centre</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-grid">
+        <a href="#" class="brand">
+          <div class="brand-mark">RB</div>
+          <span>R B Shopping Centre</span>
+        </a>
+        <form class="search-box" action="#" onsubmit="return false;">
+          <button type="button" class="search-select">All <span>▾</span></button>
+          <input id="search" type="search" placeholder="Search phones, beauty, home & more..." />
+          <button type="submit" aria-label="Search"></button>
+        </form>
+        <div class="meta-actions">
+          <a href="tel:+8801772882910" class="phone-btn" aria-label="Call us">📞 0177 288 2910</a>
+
+          <div class="user-menu-wrapper" id="userMenuWrapper">
+            <button class="auth-trigger user-menu-trigger" id="userMenuButton" type="button" aria-label="User account menu">
+              <span class="auth-trigger-icon">👤</span>
+              <span class="auth-trigger-text">Hi, User</span>
+            </button>
+            <div class="user-menu" id="userMenu" aria-label="User menu">
+              <button type="button" class="user-menu-item profile-btn" id="profileButton">My Profile</button>
+              <button type="button" class="user-menu-item order-btn" id="orderButton">My Order</button>
+              <button type="button" class="user-menu-item logout-btn" id="logoutButton">Logout</button>
+            </div>
+          </div>
+
+          <button class="auth-trigger" id="loginButton" type="button" aria-label="Customer account">
+            <span class="auth-trigger-icon">👤</span>
+            <span class="auth-trigger-text">Customer</span>
+          </button>
+
+          <button class="auth-trigger admin-trigger" id="adminButton" type="button" aria-label="Admin access">
+            <span class="auth-trigger-icon">🛠️</span>
+            <span class="auth-trigger-text-admin">Admin</span>
+          </button>
+
+          <button class="icon-btn" aria-label="Wishlist">🤍</button>
+          <button class="icon-btn" aria-label="Cart">🛒</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>Welcome Farabi's Website</h1>
+            <div class="hero-actions">
+              <a href="#products" class="button button-primary">Shop Now</a>
+              <span class="hero-badge">Flat 20% Off</span>
+            </div>
+            <div class="hero-highlights">
+              <div><strong>Free Delivery</strong></div>
+              <div><strong>Discount Vouchers</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="promo-strip">
+        <div class="container promo-grid">
+          <div class="promo-item promo-strong">
+            <span>Special Offer</span>
+            <strong>22nd - 31st July</strong>
+          </div>
+          <div class="promo-item">
+            <span>Up to 80% Off</span>
+            <strong>Free delivery</strong>
+          </div>
+          <div class="promo-item">
+            <span>Sale is live now</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-options container" aria-label="Quick access links">
+        <div class="quick-options-header">
+          <h2>Quick Access</h2>
+          <span>Popular actions</span>
+        </div>
+        <div class="quick-options-grid">
+          <button type="button" class="quick-option" data-action="profile">
+            <span class="quick-option-icon">👤</span>
+            <span>My Profile</span>
+          </button>
+          <button type="button" class="quick-option" data-action="orders">
+            <span class="quick-option-icon">📦</span>
+            <span>Track Orders</span>
+          </button>
+          <button type="button" class="quick-option" data-action="wishlist">
+            <span class="quick-option-icon">🤍</span>
+            <span>Wishlist</span>
+          </button>
+          <button type="button" class="quick-option" data-action="support">
+            <span class="quick-option-icon">📞</span>
+            <span>Support</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="category-search container">
+        <div class="controls">
+          <input id="search-products" type="search" placeholder="Search products..." />
+          <div id="product-categories" class="categories"></div>
+        </div>
+      </section>
+
+      <section id="products" class="products-grid container"></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">© <span id="year"></span> R B Shopping Centre</div>
+    </footer>
+
+    <div class="auth-modal" id="authModal" aria-hidden="true">
+      <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="auth-close" type="button" aria-label="Close login form">✕</button>
+        <div class="auth-header">
+          <p class="auth-kicker">Welcome back</p>
+          <h2 id="authTitle">Login to your account</h2>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label class="auth-field auth-name-field" id="nameField">
+            <span>Full name</span>
+            <input type="text" id="fullName" placeholder="Your full name" />
+          </label>
+
+          <label class="auth-field">
+            <span>Email address</span>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required />
+          </label>
+
+          <label class="auth-field">
+            <span>Password</span>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          </label>
+
+          <div class="auth-row">
+            <label class="remember-me">
+              <input type="checkbox" />
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="text-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="button auth-submit" id="authSubmitButton">Login</button>
+
+          <p class="auth-signup">
+            <span id="authPromptText">New here?</span>
+            <button type="button" class="link-btn" id="createAccountToggle">Create account</button>
+          </p>
+
+          <p id="authMessage" class="auth-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="auth-modal profile-modal" id="profileModal" aria-hidden="true">
+      <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+        <button class="auth-close profile-close" type="button" aria-label="Close profile form">✕</button>
+        <div class="auth-header">
+          <p class="auth-kicker">Account</p>
+          <h2 id="profileTitle">My Profile</h2>
+        </div>
+
+        <form id="profileForm" class="auth-form">
+          <label class="auth-field">
+            <span>Name</span>
+            <input type="text" id="profileName" placeholder="Your name" required />
+          </label>
+
+          <label class="auth-field">
+            <span>Contact</span>
+            <input type="tel" id="profileContact" placeholder="Your phone number" required />
+          </label>
+
+          <label class="auth-field">
+            <span>Email</span>
+            <input type="email" id="profileEmail" placeholder="you@example.com" required />
+          </label>
+
+          <button type="submit" class="button auth-submit">Save changes</button>
+          <p id="profileMessage" class="auth-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="auth-modal order-modal" id="orderModal" aria-hidden="true">
+      <div class="auth-panel order-panel" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+        <button class="auth-close order-close" type="button" aria-label="Close order form">✕</button>
+        <div class="auth-header">
+          <p class="auth-kicker">Orders</p>
+          <h2 id="orderTitle">My Order</h2>
+        </div>
+
+        <div class="order-tabs">
+          <button type="button" class="order-tab active" data-tab="place-order">Place Order</button>
+          <button type="button" class="order-tab" data-tab="payment-history">Payment History</button>
+        </div>
+
+        <div class="order-content active" id="place-order">
+          <form id="orderForm" class="auth-form">
+            <label class="auth-field">
+              <span>Product</span>
+              <select id="orderProduct" required>
+                <option value="">Select a product</option>
+              </select>
+            </label>
+
+            <label class="auth-field">
+              <span>Quantity</span>
+              <input type="number" id="orderQuantity" min="1" value="1" required />
+            </label>
+
+            <label class="auth-field">
+              <span>Delivery Address</span>
+              <textarea id="orderAddress" rows="3" placeholder="Enter your delivery address" required></textarea>
+            </label>
+
+            <button type="submit" class="button auth-submit">Place Order</button>
+          </form>
+        </div>
+
+        <div class="order-content" id="payment-history">
+          <div class="payment-list">
+            <div class="payment-item">
+              <div>
+                <strong>Order #1001</strong>
+                <span>Classic Panjabi</span>
+              </div>
+              <span class="payment-amount">৳999</span>
+            </div>
+            <div class="payment-item">
+              <div>
+                <strong>Order #1002</strong>
+                <span>Formal Shirt</span>
+              </div>
+              <span class="payment-amount">৳888</span>
+            </div>
+            <div class="payment-item">
+              <div>
+                <strong>Order #1003</strong>
+                <span>Running Shoes</span>
+              </div>
+              <span class="payment-amount">৳899</span>
+            </div>
+          </div>
+        </div>
+
+        <p id="orderMessage" class="auth-message" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="auth-modal admin-modal" id="adminModal" aria-hidden="true">
+      <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+        <button class="auth-close admin-close" type="button" aria-label="Close admin form">✕</button>
+        <div class="auth-header">
+          <p class="auth-kicker">Access</p>
+          <h2 id="adminTitle">Admin Login</h2>
+        </div>
+
+        <form id="adminForm" class="auth-form">
+          <label class="auth-field">
+            <span>Admin Email</span>
+            <input type="email" id="adminEmail" placeholder="admin@rbshop.com" required />
+          </label>
+
+          <label class="auth-field">
+            <span>Password</span>
+            <input type="password" id="adminPassword" placeholder="Enter admin password" required />
+          </label>
+
+          <button type="submit" class="button auth-submit">Login as Admin</button>
+          <p id="adminMessage" class="auth-message" aria-live="polite"></p>
+        </form>
+
+        <div id="adminDashboard" class="admin-dashboard" hidden>
+          <div class="admin-dashboard-header">
+            <div>
+              <p class="auth-kicker">Dashboard</p>
+              <h3>Admin Panel</h3>
+            </div>
+            <button type="button" id="adminDashboardLogout" class="admin-dashboard-logout">Logout</button>
+          </div>
+
+          <div class="admin-stat-grid">
+            <div class="admin-stat-card">
+              <span>Total Orders</span>
+              <strong id="adminTotalOrders">0</strong>
+            </div>
+            <div class="admin-stat-card accent-card">
+              <span>Total Revenue</span>
+              <strong id="adminTotalRevenue">৳0</strong>
+            </div>
+            <div class="admin-stat-card">
+              <span>Customers</span>
+              <strong id="adminCustomerCount">0</strong>
+            </div>
+            <div class="admin-stat-card">
+              <span>Latest Order</span>
+              <strong id="adminLatestOrder">—</strong>
+            </div>
+          </div>
+
+          <div id="adminOrdersSection" class="admin-orders-section">
+            <div class="admin-orders-header">
+              <h3>All Customer Orders</h3>
+              <span id="adminOrdersCount" class="admin-orders-count">0</span>
+            </div>
+            <div id="adminOrdersList" class="admin-orders-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-modal product-detail-modal" id="productDetailModal" aria-hidden="true">
+      <div class="auth-panel product-detail-panel" role="dialog" aria-modal="true" aria-labelledby="productDetailTitle">
+        <button class="auth-close product-detail-close" type="button" aria-label="Close product details">✕</button>
+        <div class="product-detail-body">
+          <img id="productDetailImage" class="product-detail-image" src="" alt="Product" />
+          <div class="product-detail-content">
+            <p class="auth-kicker">Product</p>
+            <h2 id="productDetailTitle">Product Name</h2>
+            <p id="productDetailCategory" class="product-detail-category">Category</p>
+            <p id="productDetailPrice" class="product-detail-price">৳0</p>
+            <p id="productDetailDescription" class="product-detail-description">Product description goes here.</p>
+            <button type="button" class="button auth-submit product-buy-trigger">Buy now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
